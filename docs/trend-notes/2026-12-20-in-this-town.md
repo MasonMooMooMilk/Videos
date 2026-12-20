@@ -18,3 +18,8 @@ Source: web search only. No video was watched or downloaded, so the look notes a
 - https://clippie.ai/blog/how-to-make-in-this-town-video-ai
 - https://virlo.ai/trends/in-this-town-monster-dance-edit
 - https://www.youtube.com/@InThisTownYT-p1w
+
+## Update, same day
+- YouTube blocks downloads from the cloud container ("sign in to confirm you're not a bot"). Thumbnails only.
+- What the thumbnails show: these are made in Roblox Studio itself, with real Roblox avatars (blocky R15 bodies, big expressive face decals), lit night streets, explosions and glow effects, bold yellow/white outlined titles.
+- Many of the top results are tutorials on making them with Claude plus the Roblox Studio MCP server (e.g. "How to Make Viral In This Town Roblox Animations With Claude AI", about 337K views). Official setup: https://create.roblox.com/docs/studio/mcp
