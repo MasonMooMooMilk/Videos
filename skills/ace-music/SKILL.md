@@ -40,3 +40,5 @@ Write it like a tag list: genre, instruments, mood, tempo feel, use. Always say 
 - 8 GB VRAM: use the 2B turbo DiT and the 0.6B LM (pt backend, CPU offload). Never the XL models.
 - Long durations (> 3 min) need more VRAM and time; generate sections instead.
 - Generated music can drift from the prompt; always listen, keep all candidates.
+- No GPU: `gen.py` switches to the CPU with int8 weights on its own (`--device`, `--quant` to override). Measured on 4 Xeon cores and 15 GB RAM: a 60 s bed with the 0.6B LM takes about 6 minutes and peaks near 9 GB of RAM. Full precision on the CPU needs about 14 GB and gets killed on a 15 GB machine. Run nothing else heavy at the same time.
+- Without `--bpm` the LM picks the tempo and can choose an odd one (30 BPM for café jazz in one test); pass `--bpm` when tempo matters.

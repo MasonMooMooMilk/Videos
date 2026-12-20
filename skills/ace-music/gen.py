@@ -4,6 +4,7 @@ Usage (any Python; the script re-launches itself inside the ACE-Step venv):
   python gen.py "curious upright bass, brushed drums, muted trumpet, light witty documentary jazz" \
       --duration 70 --seed 7 --out audio/music/bed.wav
 Options: --bpm 96  --key "D minor"  --steps 8  --no-lm (DiT only, faster, less structure)  --lm 0.6B|1.7B  --batch N (writes out_1.wav..)
+         --device auto|cuda|cpu  --quant auto|int8|none (with no GPU it runs on the CPU with int8 weights by default)
 
 Models (MIT, ungated): ACE-Step/Ace-Step1.5 (acestep-v15-turbo 2B DiT + VAE + Qwen3-Embedding-0.6B) and ACE-Step/acestep-5Hz-lm-0.6B.
 Set KIT_ACE_STEP_DIR to your ACE-Step-1.5 folder (default: <workspace>/third_party/ACE-Step-1.5).
@@ -49,6 +50,8 @@ def main():
     ap.add_argument("--lm", default="0.6B", choices=["0.6B", "1.7B"])
     ap.add_argument("--no-lm", action="store_true")
     ap.add_argument("--batch", type=int, default=1)
+    ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"], help="auto: GPU if there is one, else CPU")
+    ap.add_argument("--quant", default="auto", choices=["auto", "int8", "none"], help="auto: int8 on CPU only")
     a = ap.parse_args()
 
     os.chdir(REPO); sys.path.insert(0, REPO)
@@ -56,15 +59,24 @@ def main():
     from acestep.llm_inference import LLMHandler
     from acestep.inference import GenerationParams, GenerationConfig, generate_music
 
+    # No NVIDIA GPU and no Apple GPU: run on the CPU with 8-bit weights. At full precision the CPU run needs
+    # about 14 GB of RAM and is killed on a 15 GB machine; int8 peaks near 9 GB (60 s bed with LM: about 6 min on 4 cores).
+    import torch
+    has_gpu = torch.cuda.is_available() or (getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available())
+    cpu_mode = a.device == "cpu" or (a.device == "auto" and not has_gpu)
+    device = "cpu" if cpu_mode else "cuda"
+    quant = None if a.quant == "none" else ("int8_weight_only" if a.quant == "int8" or cpu_mode else None)
+    if cpu_mode: print(f"ace-music: no GPU, running on CPU{' with int8 weights' if quant else ''} (slower; one heavy job at a time)")
+
     t0 = time.time()
     dit = AceStepHandler()
-    msg, ok = dit.initialize_service(project_root=REPO, config_path="acestep-v15-turbo", device="cuda",
-                                     offload_to_cpu=True, offload_dit_to_cpu=False)
+    msg, ok = dit.initialize_service(project_root=REPO, config_path="acestep-v15-turbo", device=device,
+                                     offload_to_cpu=True, offload_dit_to_cpu=False, quantization=quant)
     if not ok: sys.exit("DiT init failed: " + str(msg))
     llm = LLMHandler()
     if not a.no_lm:
         msg, ok = llm.initialize(checkpoint_dir=os.path.join(REPO, "checkpoints"), lm_model_path=f"acestep-5Hz-lm-{a.lm}",
-                                 backend="pt", device="cuda", offload_to_cpu=True)
+                                 backend="pt", device=device, offload_to_cpu=True)
         if not ok: print("LM init failed, falling back to DiT only:", msg); llm = LLMHandler()
     t1 = time.time()
 
