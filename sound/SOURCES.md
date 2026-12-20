@@ -34,3 +34,9 @@ sound/packs/
 **Freesound rule:** CC0 is free to use; CC BY needs a credit in the caption; never use CC BY-NC in an ad. **BBC Sound Effects** are for personal, educational and research use only: never in a published post.
 
 **Music:** generate your own bed with the `ace-music` skill. For any other track, you need the right to use it publicly.
+
+## Extra packs in this workspace
+
+- `sound/packs/mixkit/<category>/`: about 60 Mixkit categories beyond the nine above (glitch, typewriter, cinematic, countdown, crowd, cheer, laser, whip, zoom and more). Same Mixkit licence: use in films, no redistribution. Duplicates are hard links to `mixkit/.all/`.
+- `sound/packs/oga-cc0/<pack>/`: CC0 sound-effect packs from OpenGameArt, most popular first, game-only packs (weapons, monsters, voice lines, music) skipped. Source of each in `oga-cc0/CREDITS.tsv`.
+- `sound/packs/freesound/`: HQ MP3 previews of the CC0 Freesound sounds listed above for the product film (the originals need a Freesound login).

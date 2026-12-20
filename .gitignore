@@ -51,3 +51,7 @@ styles/product-film/src/fx/Polish.tsx
 
 # the demo film is part of the repository
 !docs/demo/clay-demo-share.mp4
+
+# downloaded asset library (large; licences in library/README.md)
+library/*
+!library/README.md
