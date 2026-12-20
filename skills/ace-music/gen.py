@@ -35,7 +35,11 @@ def relaunch():
     if not os.path.exists(VENV_PY):
         sys.exit(f"ACE-Step is not set up: {VENV_PY} is missing. See README, 'Music'.")
     env = dict(os.environ); env.update(ENV); os.makedirs(ENV["TMP"], exist_ok=True)
-    r = subprocess.run([VENV_PY, os.path.abspath(__file__), *sys.argv[1:]], env=env, cwd=REPO)
+    args = list(sys.argv[1:])
+    for i, x in enumerate(args):  # the child runs from the ACE-Step folder, so make --out absolute first
+        if x == "--out" and i + 1 < len(args): args[i + 1] = os.path.abspath(args[i + 1])
+        elif x.startswith("--out="): args[i] = "--out=" + os.path.abspath(x[6:])
+    r = subprocess.run([VENV_PY, os.path.abspath(__file__), *args], env=env, cwd=REPO)
     sys.exit(r.returncode)
 
 def main():
@@ -54,6 +58,7 @@ def main():
     ap.add_argument("--quant", default="auto", choices=["auto", "int8", "none"], help="auto: int8 on CPU only")
     a = ap.parse_args()
 
+    a.out = os.path.abspath(a.out)
     os.chdir(REPO); sys.path.insert(0, REPO)
     from acestep.handler import AceStepHandler
     from acestep.llm_inference import LLMHandler
