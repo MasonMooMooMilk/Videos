@@ -23,3 +23,10 @@ Source: web search only. No video was watched or downloaded, so the look notes a
 - YouTube blocks downloads from the cloud container ("sign in to confirm you're not a bot"). Thumbnails only.
 - What the thumbnails show: these are made in Roblox Studio itself, with real Roblox avatars (blocky R15 bodies, big expressive face decals), lit night streets, explosions and glow effects, bold yellow/white outlined titles.
 - Many of the top results are tutorials on making them with Claude plus the Roblox Studio MCP server (e.g. "How to Make Viral In This Town Roblox Animations With Claude AI", about 337K views). Official setup: https://create.roblox.com/docs/studio/mcp
+
+## Update 2026-12-21: direction and terms check
+- Direction changed: these films are now to be made in Roblox Studio with Roblox avatars. This supersedes "Not a Roblox copy" above and the "rejected" row in docs/REFERENCES.md section 11. Still no Roblox name or logo in titles.
+- No reference video has been watched yet (yt-dlp not installed on the Mac).
+- Audio: the Creator Hub describes Creator Store audio as for use in games and states no licence for use in outside videos. Do not put it in a Short until that is confirmed. https://create.roblox.com/docs/en-us/audio/assets.md (read 2026-12-21)
+- Terms of Use and Name and Logo pages: not read (help.roblox.com returned 403). Monetized video use is unconfirmed.
+- MCP: use the server built into Studio (Assistant > ... > Manage MCP Servers, then Quick connect > Claude Code). Roblox/studio-rust-mcp-server was archived on 2026-04-03. https://create.roblox.com/docs/studio/mcp
