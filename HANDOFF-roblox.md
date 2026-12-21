@@ -6,6 +6,32 @@ I'm continuing a project from a Claude Code cloud session. You're now running lo
 - Then read `docs/trend-notes/2026-12-20-in-this-town.md`. It's my study of the format we're targeting.
 - Everything under `projects/`, `third_party/`, the sound packs and the models is git-ignored. This clone has code and docs only: no voice model, no music model, no 25 GB of sound packs. Don't try to re-download them without asking me.
 
+## What to download (check each item; ask me before anything over a few hundred MB)
+1. **This repo.** Already cloned if you're reading this.
+2. **My backup from the cloud session.** I downloaded two files, `backup.tgz.part00` and `backup.tgz.part01`, about 450 MB in total. They're probably in `~/Downloads`; if not, ask me where. Rejoin and unpack them at the repo root:
+   `cat backup.tgz.part00 backup.tgz.part01 > backup.tgz && tar -xzf backup.tgz`
+   This restores:
+   - `projects/house-3d` (the share-doubling clay film, with voice and mix)
+   - `projects/house-grows`
+   - `projects/narrator-vox`
+   - `FINAL VIDEOS/`
+   - `kit.config.json`
+3. **Voice C.** I also downloaded `voice-C-reference.wav` and `narrate_c.py`.
+   - Put the wav in `projects/narrator-vox/` if it isn't already there from the backup.
+   - Put `narrate_c.py` in `tools/`.
+   - These two files are the narrator: VoxCPM2 clones from the wav with 50 steps, cfg 1.3 and no speed-up.
+4. **The kit's Mac installer:** `bash install.sh --dir "<this repo>"`. It fetches the third-party skills and style libraries, about 2 GB.
+   - The kit calls macOS support experimental. Note anything that breaks.
+   - If it offers Homebrew installs, let me answer.
+5. **Tools,** via Homebrew, after asking me:
+   - `node`, `ffmpeg` and `yt-dlp`
+   - `uv`, only if I allow Python for this project
+6. **Roblox Studio.** I install it myself from roblox.com; you don't. Then I switch on the MCP server (Step 1 below).
+7. **Optional. Ask me first, and default to skipping these on this Mac:**
+   - Sound packs, 7.9 GB. They're listed in `sound/SOURCES.md`. Roblox's own audio library may be enough.
+   - VoxCPM2 model, `openbmb/VoxCPM2` on Hugging Face, 4.7 GB plus about 2 GB of Python packages. It's tight on 8 GB of RAM, so voice normally stays in the cloud.
+   - ACE-Step music model, 19 GB and about 9 GB of RAM. Don't install it here. Music is made in the cloud.
+
 ## Goal
 Make "In This Town" style YouTube Shorts in **Roblox Studio**, driven by you through Roblox's official Studio MCP server.
 
@@ -24,11 +50,11 @@ The new version opens with: "In this town, every time someone shares your listin
 
 The twist: everyone's house grows except the narrator's... until their mum shares it.
 
-## Step 1: setup (do this before any film work)
+## Step 1: setup (after the downloads above, before any film work)
 1. Check that Roblox Studio is installed. If it isn't, tell me; I'll install it myself.
 2. Have me turn on Studio's MCP server: Studio → Assistant settings → MCP Servers. Then follow the Claude Code instructions that panel shows. Docs: https://create.roblox.com/docs/studio/mcp. The official server code is https://github.com/Roblox/studio-rust-mcp-server.
 3. Confirm the connection works by reading the open place.
-4. Install yt-dlp (`brew install yt-dlp`, after asking me first). Then pull 3 to 5 popular "In This Town" shorts plus one "make In This Town shorts with Claude" tutorial. Video IDs that were found:
+4. With yt-dlp installed (download list, item 5), pull 3 to 5 popular "In This Town" shorts plus one "make In This Town shorts with Claude" tutorial. Video IDs that were found:
    - `uIqUz_-RrlQ`, `OG0Ki3N0JKw`, `qGhhl_mp5Pk` (tutorials)
    - `_NGeXz3XtKQ`, `dsdidLs4Tgk`, `-0WkcIAWElU` (compilations)
 
